@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "search.h"
-#include "node_generation.h"
+#include "generation.h"
 #include "linked_list.h"
 #include "evaluate.h"
 #include "../game_administrator.h"
