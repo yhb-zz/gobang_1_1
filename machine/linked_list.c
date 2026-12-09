@@ -3,7 +3,7 @@
 #include "linked_list.h"
 
 // 链表节点生成: last 可以为 NULL, 也可以为任意节点. 会在链表后面新增节点, 并返回该节点
-Node *new_node(int x, int y, Node * last) {
+Node * new_node(int x, int y, Node * last) {
     if (last == NULL) {
         Node *head = malloc(sizeof(Node));
         if (head == NULL) {

@@ -9,7 +9,7 @@ add_executable(gobang_1_1
         game_administrator.c
         machine/evaluate.c
         machine/linked_list.c
-        machine/node_generation.c
+        machine/generation.c
         machine/search.c
         machine/tools.c
 )
