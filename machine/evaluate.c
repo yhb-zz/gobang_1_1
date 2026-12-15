@@ -11,15 +11,8 @@
 
 int settle(int color, int length, int block) {
 
-    if (length >= 5) {
-        if (block == 2) {
-            return color == 1 ? 10000 : -10000;
-        } else if (block == 1) {
-            return color == 1 ? 15000 : -15000;
-        } else if (block == 0) {
-            return color == 1 ? 20000 : -20000;
-        }
-    }
+    if (length >= 5) return color == 1 ? 10000 : -10000;
+
     switch (block) {
         case 1:
             switch(length) {

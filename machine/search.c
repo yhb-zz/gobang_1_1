@@ -21,7 +21,7 @@ int * machine(int board[15][15], int color, int step) {
     Node * head = gen_init(board, &points_record, color);
     Node * node_ptr = head;
     if (node_ptr == NULL) {
-        perror("node_ptr == NULL");
+        perror("node_ptr == NULL1");
     }
 
     int max = 0, min = 0;
@@ -50,20 +50,18 @@ int * machine(int board[15][15], int color, int step) {
 
 int search(int board[15][15], int depth, int color, int step, int x, int y, \
     int alpha_or_beta, _Bool is_first_node, const PointsRecord * points_record) {
-    int game_over = check_game_over(board, step);
-    if (game_over) {
-        return evaluate(board);
-    }
+    int game_over = drop_check(board, step, x, y);
 
-    if (depth == DEPTH) {
-        return evaluate(board);
+    if (game_over) {
+        return game_over == 1 ? 10000 : game_over == 2 ? -10000 : 0;
     }
+    if (depth == DEPTH) return evaluate(board);
 
     PointsRecord new_points_record = * points_record;
     Node * head = gen_fresh(board, &new_points_record, color, x, y);
     Node * node_ptr = head;
     if (node_ptr == NULL) {
-        perror("node_ptr == NULL");
+        perror("node_ptr == NULL2");
     }
 
     int max = 0, min = 0;
@@ -75,12 +73,12 @@ int search(int board[15][15], int depth, int color, int step, int x, int y, \
         board[node_ptr->x][node_ptr->y] = 0;
 
         if (!is_first_node) {
-            if (color == 1 && node_ptr->score > alpha_or_beta) {
+            if (color == 1 && node_ptr->score >= alpha_or_beta) {
                 int final_score = node_ptr->score;
                 free_linked_list(head);
                 return final_score;
             }
-            if (color == 2 && node_ptr->score < alpha_or_beta) {
+            if (color == 2 && node_ptr->score <= alpha_or_beta) {
                 int final_score = node_ptr->score;
                 free_linked_list(head);
                 return final_score;

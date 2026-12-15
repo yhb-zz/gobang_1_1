@@ -69,7 +69,7 @@ int main(void) {
         }
 
         // 更新棋盘信息
-        board[x][y] = (step % 2) ? 2 : 1;
+        board[x][y] = step % 2 ? 2 : 1;
         step++;
     }
 

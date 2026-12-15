@@ -3,3 +3,20 @@
     落点更新(在上一步的基础上)
     三四点和三三点是较大价值点位, 但不是必胜点位, 考虑舍弃其他点位的方式以及是否算杀
     T2 T3 级别的给分待测试
+
+2. 搜索到 己成五/活四点 时, 考虑直接返回最大分数.
+    同时考虑在 search() 中删除 check_game_over().
+
+3. 更新 zobrist:
+    unsigned long long zobrist;
+    unsigned long long zobrist_blacks[15][15], zobrist_whites[15][15];
+    table:
+        2^22 entries
+    entry:
+        8 Byte: key
+        2 Byte: score
+        1 Byte: step
+        1 Byte: state (上界/下界/全搜索/评估)  // 上下界的情况, 将 zobrist 冲突(算力损失几乎可以忽略)可能引发的崩溃考虑在内
+    index:
+        unsigned long long index = xorshift64star(&x) & 0x3FF FFFu;
+        索引取 22 个最低位.

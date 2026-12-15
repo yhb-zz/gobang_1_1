@@ -3,4 +3,6 @@
 
 int check_game_over(int board[15][15], int step);
 
+int drop_check(int board[15][15], int step, int x, int y);
+
 #endif // GAME_ADMINISTRATOR_H
