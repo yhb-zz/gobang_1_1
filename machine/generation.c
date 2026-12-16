@@ -207,9 +207,8 @@ State line_eval(int board[15][15], int x, int y, const int dir[2][2]) {
         else if (board[x_pos][y_pos] == 2) six_tuple.white--;
         x_pos += dir[1][0];
         y_pos += dir[1][1];
-        if (board[x_pos][y_pos] == 0) six_tuple.left_edge_empty = 1;
+        six_tuple.left_edge_empty = board[x_pos][y_pos] == 0 ? 1 : 0;
         if (x_pos == x && y_pos == y) six_tuple.left_edge_empty = 0;
-        else six_tuple.left_edge_empty = 0;
     }
 
     return state;

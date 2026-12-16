@@ -14,9 +14,12 @@
         2^22 entries
     entry:
         8 Byte: key
-        2 Byte: score
-        1 Byte: step
-        1 Byte: state (上界/下界/全搜索/评估)  // 上下界的情况, 将 zobrist 冲突(算力损失几乎可以忽略)可能引发的崩溃考虑在内
+        2(4) Byte: score
+        1(4) Byte: step
+        1(2) Byte: state (上界/下界/全搜索/评估)  // 上下界的情况, 将 zobrist 冲突(算力损失几乎可以忽略)可能引发的崩溃考虑在内
     index:
         unsigned long long index = xorshift64star(&x) & 0x3FF FFFu;
         索引取 22 个最低位.
+
+4. zobrist 上界/下界的情况:
+    如果分数不能够实现剪枝, 考虑从之前搜索位置继续搜索, 而不是全搜索

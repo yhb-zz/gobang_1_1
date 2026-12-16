@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include "game_administrator.h"
 
 const int directs[4][2][2] = {{{-1, 0}, {1, 0}},\
@@ -6,7 +7,7 @@ const int directs[4][2][2] = {{{-1, 0}, {1, 0}},\
                              {{-1, 1}, {1, -1}}};
 
 // 返回值: 0 未结束, 1 黑胜, 2 白胜, 3 和局
-int check_game_over(int board[15][15], int step) {
+int check_game_over(int board[15][15], int8_t step) {
     int i, j;
     int color = 0;
     int length = 0;
@@ -159,7 +160,7 @@ int check_game_over(int board[15][15], int step) {
 }
 
 // 落下一颗棋子后, 检查是否游戏结束, 这样速度更快. 返回值: 0 未结束, 1 黑胜, 2 白胜, 3 和局
-int drop_check(int board[15][15], int step, int x, int y) {
+int drop_check(int board[15][15], int8_t step, int x, int y) {
     int color = board[x][y];
     for (int i = 0; i < 4; i++) {
         int length = 1;
