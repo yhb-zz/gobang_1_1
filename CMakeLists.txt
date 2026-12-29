@@ -13,3 +13,5 @@ add_executable(gobang_1_1
         machine/search.c
         machine/zobrist.c
 )
+
+set(CMAKE_BUILD_TYPE Release)

@@ -10,6 +10,15 @@
 #include <stdint.h>
 #include "evaluate.h"
 
+// 状态(state) 应用于 eval_refresh()
+#define NEW_LINE 1  // 新增连子
+#define STRETCH 2  // 延申
+
+const int direct[4][2][2] = {{{-1, 0}, {1, 0}},\
+                             {{0, -1}, {0, 1}},\
+                             {{-1, -1}, {1, 1}},\
+                             {{-1, 1}, {1, -1}}};
+
 int settle(int color, int length, int block) {
 
     if (length >= 5) return color == 1 ? 10000 : -10000;
@@ -204,4 +213,21 @@ int16_t evaluate(int board[15][15]) {
     }
 
     return score;
+}
+
+// 返回值为增量
+int16_t eval_refresh(int board[15][15], int x, int y) {
+    int color = board[x][y];
+    int16_t addend = 0;
+    int l_len = 0, r_len = 0;
+    int l_color = 0, r_color = 0;
+    int l_block = 0, r_block = 0;
+
+    for (int i = 0; i < 4; i++) {
+        int new_x = x + direct[i][0][0];
+        int new_y = y + direct[i][0][1];
+        if (new_x >= 0 && new_x <= 14 && new_y >= 0 && new_y <= 14) {
+            
+        }
+    }
 }

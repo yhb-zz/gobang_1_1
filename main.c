@@ -1,9 +1,3 @@
-/*
- *棋局信息: 棋盘(由15 * 15数组表示) 步数
- *棋局管理: 判断胜负
- *基础机器算法: MAXMIN算法 评估函数 节点生成
- *进阶机器算法: alpha-beta剪枝 节点排序算法
- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -47,18 +41,6 @@ int main(void) {
     for (int i = 0; i < 4194304; i++) {
         zobrist_table[i] = entry;
     }
-
-    // Debug
-    board[7][7] = 1;
-    board[6][8] = 1;
-    board[6][9] = 1;
-    board[6][10] = 1;
-    board[8][9] = 1;
-    board[7][6] = 2;
-    board[8][6] = 2;
-    board[8][8] = 2;
-    board[7][9] = 2;
-    step = 9;
 
     // 游戏运行
     int x = 0;
